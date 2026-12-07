@@ -1,0 +1,174 @@
+<?xml version="1.0"?>
+<robot name="my_robot_arm">
+
+  <!-- MATERIALS -->
+  <material name="dark_grey">
+    <color rgba="0.22 0.24 0.27 1"/>
+  </material>
+
+  <material name="white">
+    <color rgba="0.85 0.87 0.89 1"/>
+  </material>
+
+  <material name="orange">
+    <color rgba="0.95 0.35 0.08 1"/>
+  </material>
+
+  <!-- BASE -->
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry>
+        <cylinder radius="0.12" length="0.10"/>
+      </geometry>
+      <material name="dark_grey"/>
+    </visual>
+  </link>
+
+  <!-- SHOULDER -->
+  <link name="shoulder_link">
+    <visual>
+      <origin xyz="0 0 0.10"/>
+      <geometry>
+        <cylinder radius="0.065" length="0.12"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <joint name="base_joint" type="revolute">
+    <parent link="base_link"/>
+    <child link="shoulder_link"/>
+    <origin xyz="0 0 0.10"/>
+    <axis xyz="0 0 1"/>
+    <limit lower="-3.14" upper="3.14" effort="20" velocity="1.0"/>
+  </joint>
+
+  <!-- UPPER ARM -->
+  <link name="upper_arm">
+    <visual>
+      <origin xyz="0 0 0.20"/>
+      <geometry>
+        <box size="0.07 0.07 0.40"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="shoulder_joint" type="revolute">
+    <parent link="shoulder_link"/>
+    <child link="upper_arm"/>
+    <origin xyz="0 0 0.20"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="20" velocity="1.0"/>
+  </joint>
+
+  <!-- ELBOW -->
+  <link name="elbow_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.065"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <joint name="elbow_joint" type="revolute">
+    <parent link="upper_arm"/>
+    <child link="elbow_link"/>
+    <origin xyz="0 0 0.40"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.0" upper="2.0" effort="15" velocity="1.0"/>
+  </joint>
+
+  <!-- FOREARM -->
+  <link name="forearm">
+    <visual>
+      <origin xyz="0 0 0.15"/>
+      <geometry>
+        <box size="0.055 0.055 0.30"/>
+      </geometry>
+      <material name="white"/>
+    </visual>
+  </link>
+
+  <joint name="forearm_joint" type="fixed">
+    <parent link="elbow_link"/>
+    <child link="forearm"/>
+    <origin xyz="0 0 0"/>
+  </joint>
+
+  <!-- WRIST -->
+  <link name="wrist_link">
+    <visual>
+      <geometry>
+        <cylinder radius="0.045" length="0.08"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <joint name="wrist_joint" type="revolute">
+    <parent link="forearm"/>
+    <child link="wrist_link"/>
+    <origin xyz="0 0 0.30"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-1.57" upper="1.57" effort="10" velocity="1.0"/>
+  </joint>
+
+  <!-- GRIPPER BODY -->
+  <link name="gripper_link">
+    <visual>
+      <origin xyz="0 0 0.05"/>
+      <geometry>
+        <box size="0.10 0.10 0.10"/>
+      </geometry>
+      <material name="dark_grey"/>
+    </visual>
+  </link>
+
+  <joint name="gripper_mount" type="fixed">
+    <parent link="wrist_link"/>
+    <child link="gripper_link"/>
+    <origin xyz="0 0 0.04"/>
+  </joint>
+
+  <!-- LEFT FINGER -->
+  <link name="left_finger">
+    <visual>
+      <origin xyz="0 0 0.06"/>
+      <geometry>
+        <box size="0.025 0.025 0.12"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <joint name="left_finger_joint" type="revolute">
+    <parent link="gripper_link"/>
+    <child link="left_finger"/>
+    <origin xyz="0 0.04 0.10"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.5" upper="0.5" effort="5" velocity="1.0"/>
+  </joint>
+
+  <!-- RIGHT FINGER -->
+  <link name="right_finger">
+    <visual>
+      <origin xyz="0 0 0.06"/>
+      <geometry>
+        <box size="0.025 0.025 0.12"/>
+      </geometry>
+      <material name="orange"/>
+    </visual>
+  </link>
+
+  <joint name="right_finger_joint" type="revolute">
+    <parent link="gripper_link"/>
+    <child link="right_finger"/>
+    <origin xyz="0 -0.04 0.10"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.5" upper="0.5" effort="5" velocity="1.0"/>
+  </joint>
+
+</robot>
